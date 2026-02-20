@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Services | Brandlift Hyperlocal</title>
+  <meta name="description" content="Empowering local experts and simplifying lives in Shoranur. Find verified electricians, plumbers, and home care services.">
+
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+  <style>
+    body { font-family: 'Manrope', sans-serif; background-color: #f3f4f6; }
+    
+    /* CUSTOM ANIMATIONS */
+    .letter {
+      display: inline-block;
+      opacity: 0;
+      transform: translateX(-6px);
+      animation: letterShow 0.25s ease forwards;
+    }
+
+    @keyframes letterShow {
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .shimmer-overlay {
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+      background-size: 200% 100%;
+      animation: shimmer 3s infinite linear;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+
+    /* CARD HOVER EFFECTS */
+    .service-card {
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .service-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+
+<body>
+
+  <section class="max-w-[1400px] mx-auto relative mt-8 p-6 rounded-[40px] ring-4 ring-white/80 overflow-hidden min-h-[500px] flex flex-col"
+       style="background: linear-gradient(135deg, #0A192F, #112240);">
+    
+    <div class="absolute inset-0 shimmer-overlay opacity-20 pointer-events-none"></div>
+
+    <nav class="flex justify-between items-center w-full relative z-30">
+      <a href="/" class="flex items-center gap-2">
+        <div class="w-10 h-10 bg-[#10B981] rounded-xl flex items-center justify-center font-bold text-white shadow-lg">B</div>
+        <span class="text-white font-bold text-xl tracking-tight">BRANDLIFT</span>
+      </a>
+
+      <ul class="hidden md:flex gap-10 px-8 py-4 rounded-full bg-white/5 backdrop-blur-xl border border-white/10 text-white/80">
+        <li><a href="/" class="hover:text-[#10B981] transition">Home</a></li>
+        <li><a href="about.html" class="hover:text-[#10B981] transition">About</a></li>
+        <li><a href="service.html" class="text-[#10B981] font-semibold">Services</a></li>
+        <li><a href="blog.html" class="hover:text-[#10B981] transition">blogs</a></li>
+        <li><a href="/contact" class="hover:text-[#10B981] transition">Contact</a></li>
+      </ul>
+
+      <button class="bg-[#10B981] text-white px-7 py-2.5 rounded-full font-bold hover:bg-[#059669] transition shadow-lg shadow-emerald-500/20">
+        Book Now
+      </button>
+    </nav>
+
+    <div class="relative z-20 flex flex-col items-center justify-center text-center flex-grow py-16">
+      <h2 id="animatedServices" class="text-[40px] md:text-[64px] font-extrabold text-white leading-tight">
+        Trusted Services <br><span class="text-[#10B981]">Near Shoranur</span>
+      </h2>
+      <p id="animatedServicesPara" class="mt-6 max-w-2xl text-[16px] md:text-[19px] font-medium text-gray-400 opacity-0 transition-opacity duration-1000">
+        Organizing the unorganized sector through technology, verified experts, and standardized pricing[cite: 60, 64].
+      </p>
+    </div>
+  </section>
+
+  <section class="max-w-[1400px] mx-auto px-6 py-24">
+    <div class="text-center mb-16">
+      <span class="text-[#10B981] font-bold tracking-widest uppercase text-xs">Explore Categories</span>
+      <h2 class="text-4xl font-extrabold mt-3 text-[#0A192F]">Home & Lifestyle Management</h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+      <div class="service-card bg-white p-10 rounded-[40px] border border-gray-100 group">
+        <div class="w-16 h-16 bg-emerald-50 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-[#10B981] transition-colors duration-500">
+          <svg class="w-8 h-8 text-[#10B981] group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+        </div>
+        <h3 class="text-2xl font-bold text-[#0A192F] mb-4">Home Maintenance</h3>
+        <ul class="text-gray-500 space-y-2 mb-6">
+          <li class="flex items-center gap-2"><span>•</span> Electrician & Plumber [cite: 106]</li>
+          <li class="flex items-center gap-2"><span>•</span> Carpenter & Painter [cite: 106]</li>
+        </ul>
+        <p class="text-sm text-gray-400">Standardized rates and 7-15 day service warranty[cite: 64, 84].</p>
+      </div>
+
+      <div class="service-card bg-white p-10 rounded-[40px] border border-gray-100 group">
+        <div class="w-16 h-16 bg-blue-50 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-blue-600 transition-colors duration-500">
+          <svg class="w-8 h-8 text-blue-600 group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"></path></svg>
+        </div>
+        <h3 class="text-2xl font-bold text-[#0A192F] mb-4">Electronic Repair</h3>
+        <ul class="text-gray-500 space-y-2 mb-6">
+          <li class="flex items-center gap-2"><span>•</span> AC Service & Repair [cite: 108]</li>
+          <li class="flex items-center gap-2"><span>•</span> Fridge & Washing Machine [cite: 108]</li>
+        </ul>
+        <p class="text-sm text-gray-400">PCC-verified technicians for secure home entries[cite: 82].</p>
+      </div>
+
+      <div class="service-card bg-white p-10 rounded-[40px] border border-gray-100 group">
+        <div class="w-16 h-16 bg-teal-50 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-teal-500 transition-colors duration-500">
+          <svg class="w-8 h-8 text-teal-500 group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+        </div>
+        <h3 class="text-2xl font-bold text-[#0A192F] mb-4">Specialized Cleaning</h3>
+        <ul class="text-gray-500 space-y-2 mb-6">
+          <li class="flex items-center gap-2"><span>•</span> Home & Office Deep Clean [cite: 111]</li>
+          <li class="flex items-center gap-2"><span>•</span> Septic & Water Tank Cleaning [cite: 111]</li>
+        </ul>
+        <p class="text-sm text-gray-400">Comprehensive hygiene solutions for urban living[cite: 104].</p>
+      </div>
+
+      <div class="service-card bg-white p-10 rounded-[40px] border border-gray-100 group">
+        <div class="w-16 h-16 bg-purple-50 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-purple-500 transition-colors duration-500">
+          <svg class="w-8 h-8 text-purple-500 group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+        </div>
+        <h3 class="text-2xl font-bold text-[#0A192F] mb-4">Personal Care</h3>
+        <ul class="text-gray-500 space-y-2 mb-6">
+          <li class="flex items-center gap-2"><span>•</span> Professional Salon Services [cite: 112]</li>
+          <li class="flex items-center gap-2"><span>•</span> Home Physio & Nursing [cite: 112]</li>
+        </ul>
+        <p class="text-sm text-gray-400">Convenience for the elderly and busy professionals[cite: 100, 101].</p>
+      </div>
+
+      <div class="service-card bg-white p-10 rounded-[40px] border border-gray-100 group">
+        <div class="w-16 h-16 bg-orange-50 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-orange-500 transition-colors duration-500">
+          <svg class="w-8 h-8 text-orange-500 group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+        </div>
+        <h3 class="text-2xl font-bold text-[#0A192F] mb-4">Local Assistance</h3>
+        <ul class="text-gray-500 space-y-2 mb-6">
+          <li class="flex items-center gap-2"><span>•</span> Tax Filing & Documentation [cite: 114]</li>
+          <li class="flex items-center gap-2"><span>•</span> Govt. Services Support [cite: 114]</li>
+        </ul>
+        <p class="text-sm text-gray-400">Expert help for administrative tasks.</p>
+      </div>
+
+      <div class="service-card bg-[#10B981] p-10 rounded-[40px] text-white">
+        <h3 class="text-2xl font-bold mb-4">The Brandlift Trust Guarantee</h3>
+        <ul class="space-y-4 mb-8">
+          <li class="flex items-start gap-3">
+            <span class="font-bold">✓</span>
+            <span class="text-sm opacity-90">Mandatory Police Clearance (PCC) for all experts[cite: 128].</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="font-bold">✓</span>
+            <span class="text-sm opacity-90">One-click booking for immediate or scheduled help[cite: 61, 62].</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="font-bold">✓</span>
+            <span class="text-sm opacity-90">Identity checked in-person to eliminate fraud[cite: 134].</span>
+          </li>
+        </ul>
+        <a href="/about" class="inline-block bg-white text-[#10B981] px-6 py-2 rounded-full font-bold text-sm">Learn About Verification</a>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="bg-[#0A192F] text-white py-20 border-t border-white/5">
+    <div class="max-w-[1400px] mx-auto px-6 text-center">
+        <h2 class="text-4xl font-bold mb-4 font-poppins">Solving the Service Void in Tier-2 Cities[cite: 48].</h2>
+        <p class="text-gray-400 mb-10 max-w-xl mx-auto">Providing reliable, safe, and fair services for the transient population and elderly residents of Shoranur[cite: 58].</p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <button class="bg-[#10B981] text-white px-10 py-4 rounded-full font-bold shadow-xl hover:bg-[#059669] transition">Download User App</button>
+            <button class="bg-white/10 border border-white/20 text-white px-10 py-4 rounded-full font-bold hover:bg-white/20 transition">Register as Expert</button>
+        </div>
+    </div>
+  </footer>
+
+  <script>
+    // Text Animation Logic
+    function animateText(containerId, paragraphId, speed = 60) {
+      const heading = document.getElementById(containerId);
+      const paragraph = document.getElementById(paragraphId);
+      if (!heading) return;
+
+      const originalHTML = heading.innerHTML;
+      heading.innerHTML = "";
+      let delay = 0;
+
+      const temp = document.createElement("div");
+      temp.innerHTML = originalHTML;
+
+      temp.childNodes.forEach(node => {
+        if (node.nodeName === "BR") {
+          heading.appendChild(document.createElement("br"));
+        } else if (node.nodeType === Node.TEXT_NODE) {
+          [...node.textContent].forEach(char => createLetter(char));
+        } else {
+          const text = node.innerText;
+          const className = node.className;
+          [...text].forEach(char => createLetter(char, className));
+        }
+      });
+
+      function createLetter(char, extraClass = "") {
+        const span = document.createElement("span");
+        span.className = `letter ${extraClass}`;
+        span.innerHTML = char === " " ? "&nbsp;" : char;
+        span.style.animationDelay = `${delay}ms`;
+        heading.appendChild(span);
+        delay += speed;
+      }
+
+      if (paragraph) {
+        setTimeout(() => { paragraph.style.opacity = "1"; }, delay + 300);
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      animateText("animatedServices", "animatedServicesPara", 50);
+    });
+  </script>
+
+</body>
+</html>

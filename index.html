@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home | Brandlift Hyperlocal Shoranur</title>
+
+  <meta name="description" content="Empowering local experts and simplifying lives in Shoranur. Book verified electricians, plumbers, and more with pre-fixed pricing.">
+  <meta name="keywords" content="Shoranur home services, verified experts Shoranur, local plumbers, railway town services">
+  <meta name="author" content="Brandlift Hyperlocal">
+
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.iconify.design/3/3.1.1/iconify.min.js"></script>
+
+  <style>
+    body { font-family: 'Manrope', sans-serif; }
+    .font-poppins { font-family: 'Poppins', sans-serif; }
+    
+    .brand-gradient { background: linear-gradient(135deg, #0A192F, #112240); }
+    .accent-emerald { color: #10B981; }
+    .bg-emerald { background-color: #10B981; }
+
+    /* Hero Glow */
+    .hero-glow::before {
+      content: ""; position: absolute; inset: -50%;
+      background: radial-gradient(circle at center, rgba(16, 185, 129, 0.12), transparent 70%);
+      animation: moveGlow 10s ease-in-out infinite alternate;
+    }
+    @keyframes moveGlow {
+      0% { transform: translate(-5%, -5%); }
+      100% { transform: translate(5%, 5%); }
+    }
+
+    /* --- CHIP TRACE ANIMATION (Inside Card) --- */
+    .trace-bg { stroke: rgba(255,255,255,0.1); stroke-width: 2; fill: none; }
+    .trace-flow {
+      stroke-width: 2; fill: none; stroke-dasharray: 40 200; stroke-dashoffset: 240;
+      filter: drop-shadow(0 0 4px currentColor);
+      animation: flow 4s linear infinite;
+    }
+    @keyframes flow { to { stroke-dashoffset: 0; } }
+
+    /* --- MONSTER MASCOT ANIMATION --- */
+    .monster-mini {
+      position: relative; width: 50px; height: 50px;
+      display: flex; justify-content: center; align-items: center;
+    }
+    .m-head {
+      width: 100%; height: 100%; background-color: #FA95FB; border-radius: 50%;
+      animation: m-move 3s linear infinite; box-shadow: 0 0.5rem 0.5rem #E220B8;
+      filter: blur(1px); z-index: 1;
+    }
+    .m-eye {
+      position: absolute; width: 22px; height: 22px; background-color: #EFFFC8;
+      border-radius: 50%; z-index: 2; box-shadow: 0 0 5px #F752F7;
+      display: flex; align-items: center; justify-content: center;
+      animation: m-move 5s alternate infinite;
+    }
+    .m-eye::before {
+      content: ""; width: 5px; height: 10px; background: #000; border-radius: 50%;
+      animation: m-blink 4s infinite;
+    }
+    .m-particle {
+      position: absolute; background-color: #FA95FB; border-radius: 50%;
+      filter: blur(2px); opacity: 0.6; animation: m-move 4s infinite;
+    }
+    @keyframes m-move { 0%, 100% { transform: translate(0,0); } 50% { transform: translate(3px, 4px); } }
+    @keyframes m-blink { 0%, 20%, 50%, 100% { height: 10px; } 30%, 40% { height: 0; } }
+  </style>
+</head>
+
+<body class="bg-[#F8FAFC]">
+
+  <div class="relative w-full">
+    
+    <div id="heroSection" class="relative w-[95%] md:w-[1400px] mx-auto mt-6 rounded-[40px] min-h-[50rem] border-[4px] border-white overflow-hidden brand-gradient hero-glow">
+      
+      <div class="relative z-10 p-6 md:p-10">
+        <nav class="flex justify-between items-center w-full">
+          <a href="/" class="flex items-center gap-2">
+            <div class="w-10 h-10 bg-emerald rounded-xl flex items-center justify-center font-bold text-white">B</div>
+            <span class="text-white font-bold text-xl tracking-tight">BRANDLIFT</span>
+          </a>
+
+          <ul class="hidden md:flex gap-10 px-10 py-5 rounded-full bg-white/5 backdrop-blur-xl border border-white/10 text-white/80">
+            <li><a href="index.html" class="text-emerald font-semibold">Home</a></li>
+            <li><a href="about.html" class="hover:text-emerald transition">About</a></li>
+            <li><a href="blog.html" class="hover:text-emerald transition">Blog</a></li>
+            <li><a href="service.html" class="hover:text-emerald transition">Services</a></li>
+            <li><a href="/contact" class="hover:text-emerald transition">Contact</a></li>
+          </ul>
+
+          <button class="bg-emerald text-white px-8 py-3 rounded-full font-bold hover:bg-[#059669] transition shadow-lg shadow-emerald-500/20">
+            Get App
+          </button>
+        </nav>
+
+        <div class="flex flex-col lg:flex-row justify-between items-center mt-16 md:mt-24">
+          
+          <div class="w-full lg:w-[45%] space-y-6 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2 bg-white/5 px-4 py-2 rounded-full border border-white/10">
+              <span class="text-gray-300 text-sm font-medium">Trusted by Shoranur Residents</span>
+            </div>
+
+            <h1 class="text-white text-[42px] md:text-[64px] font-extrabold leading-tight font-poppins">
+              Empowering Local Experts, <span class="accent-emerald">Simplifying Lives.</span>
+            </h1>
+
+            <p class="text-gray-400 text-lg md:text-xl max-w-lg leading-relaxed">
+              The Hyperlocal Service Platform for Shoranur. Book verified experts for home maintenance, electronics, and lifestyle needs.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-4">
+              <button class="bg-emerald text-white px-10 py-4 rounded-2xl font-bold flex items-center justify-center gap-3">
+                Download App
+              </button>
+            </div>
+          </div>
+
+          <div class="w-full lg:w-[45%] relative">
+            <div class="bg-white/5 p-10 rounded-[40px] border border-white/10 backdrop-blur-md overflow-hidden relative group">
+              
+              <div class="absolute inset-0 opacity-30">
+                <svg viewBox="0 0 400 300" class="w-full h-full">
+                  <path d="M0 50 H100 V150 H180" class="trace-bg"></path>
+                  <path d="M0 50 H100 V150 H180" class="trace-flow" style="stroke: #10B981; color: #10B981;"></path>
+                  <path d="M400 250 H300 V150 H220" class="trace-bg"></path>
+                  <path d="M400 250 H300 V150 H220" class="trace-flow" style="stroke: #00ccff; color: #00ccff;"></path>
+                </svg>
+              </div>
+
+              <div class="relative z-10">
+                <div class="flex justify-between items-start mb-6">
+                  <div class="w-16 h-16 bg-emerald/20 rounded-2xl flex items-center justify-center">
+                    <span class="iconify text-emerald w-10 h-10" data-icon="lucide:shield-check"></span>
+                  </div>
+
+                  <div class="monster-mini">
+                    <div class="m-head"></div>
+                    <div class="m-eye"></div>
+                    <div class="m-particle" style="width:12px; height:12px; top:-10px; left:-5px;"></div>
+                    <div class="m-particle" style="width:10px; height:10px; bottom:-5px; right:5px;"></div>
+                  </div>
+                </div>
+
+                <h3 class="text-white font-bold text-3xl mb-4">Verified Experts</h3>
+                <p class="text-gray-400 text-lg leading-relaxed mb-8"></p>
+
+                <div class="flex gap-4">
+                  <div class="bg-emerald/10 border border-emerald/20 px-4 py-2 rounded-xl text-emerald font-bold text-sm">
+                    Fixed Pricing
+                  </div>
+                  <div class="bg-blue-500/10 border border-blue-500/20 px-4 py-2 rounded-xl text-blue-400 font-bold text-sm">
+                    7-Day Guarantee
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <section class="max-w-[1400px] mx-auto py-24 px-6">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-5xl font-extrabold text-[#0A192F] mb-4">Comprehensive Solutions</h2>
+        <p class="text-gray-500 text-lg">Organizing the unorganized sector with technology.</p>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+        <div class="bg-white p-8 rounded-[32px] shadow-xl shadow-gray-200/50 border border-gray-100 hover:-translate-y-2 transition duration-300">
+          <span class="iconify text-emerald w-12 h-12 mb-6" data-icon="lucide:wrench"></span>
+          <h4 class="font-bold text-[#0A192F] text-lg mb-2">Home Maintenance</h4>
+          <p class="text-gray-400 text-xs">Electrician, Plumber, Painter.</p>
+        </div>
+        <div class="bg-white p-8 rounded-[32px] shadow-xl shadow-gray-200/50 border border-gray-100 hover:-translate-y-2 transition duration-300">
+          <span class="iconify text-blue-500 w-12 h-12 mb-6" data-icon="lucide:cpu"></span>
+          <h4 class="font-bold text-[#0A192F] text-lg mb-2">Electronics Repair</h4>
+          <p class="text-gray-400 text-xs">AC, Fridge, Washing Machine.</p>
+        </div>
+        <div class="bg-white p-8 rounded-[32px] shadow-xl shadow-gray-200/50 border border-gray-100 hover:-translate-y-2 transition duration-300">
+          <span class="iconify text-purple-500 w-12 h-12 mb-6" data-icon="lucide:sparkles"></span>
+          <h4 class="font-bold text-[#0A192F] text-lg mb-2">Specialized Cleaning</h4>
+          <p class="text-gray-400 text-xs">Home, Office & Septic Tanks.</p>
+        </div>
+        <div class="bg-white p-8 rounded-[32px] shadow-xl shadow-gray-200/50 border border-gray-100 hover:-translate-y-2 transition duration-300">
+          <span class="iconify text-rose-500 w-12 h-12 mb-6" data-icon="lucide:heart"></span>
+          <h4 class="font-bold text-[#0A192F] text-lg mb-2">Personal Care</h4>
+          <p class="text-gray-400 text-xs">Salon, Physio & Nursing.</p>
+        </div>
+        <div class="bg-white p-8 rounded-[32px] shadow-xl shadow-gray-200/50 border border-gray-100 hover:-translate-y-2 transition duration-300">
+          <span class="iconify text-amber-500 w-12 h-12 mb-6" data-icon="lucide:file-text"></span>
+          <h4 class="font-bold text-[#0A192F] text-lg mb-2">Local Assistance</h4>
+          <p class="text-gray-400 text-xs">Tax & Documentation.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="bg-[#0A192F] text-white py-20 rounded-t-[60px]">
+      <div class="max-w-[1400px] mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-12">
+        <div>
+          <h3 class="text-2xl font-bold mb-6">BRANDLIFT</h3>
+          <p class="text-gray-400 leading-relaxed">
+            Bridging the gap with a trusted digital platform for semi-urban towns like Shoranur.
+          </p>
+        </div>
+        <div>
+          <h4 class="font-bold mb-6">Demographics We Serve</h4>
+          <ul class="text-gray-400 space-y-3">
+            <li>• Busy Professionals </li>
+            <li>• Elderly-only Households</li>
+            <li>• Small Commercial Establishments</li>
+          </ul>
+        </div>
+        <div class="bg-white/5 p-8 rounded-3xl border border-white/10">
+          <h4 class="font-bold mb-4">Trust Guarantee</h4>
+          <p class="text-sm text-emerald mb-4">"Trust is our primary product".</p>
+          <p class="text-xs text-gray-400">7-15 day service guarantee ensures complete accountability.</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+</body>
+</html>
