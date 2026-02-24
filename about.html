@@ -1,207 +1,449 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>About Us | BNL-APP</title>
-
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
+  <title>About Us | BNL - 3D Experience</title>
+  <meta name="description" content="Learn about BNL-APP with an immersive 3D animated background.">
+  
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Tailwind -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- GSAP -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/TextPlugin.min.js"></script>
+  
+  <!-- Three.js import map -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.128.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.128.0/examples/jsm/"
+      }
+    }
+  </script>
 
   <style>
-    body { font-family: 'Manrope', sans-serif; }
-    
-    .hero-gradient {
-        background: radial-gradient(circle at 20% 30%, #162a4a 0%, #0A192F 100%);
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      font-family: 'Manrope', sans-serif;
+      background-color: #0a0c1a; /* fallback */
     }
-
-    /* ================= ANIMATED LOCATION CARD CSS ================= */
-    .loc-card {
-        position: relative;
-        width: 100%;
-        max-width: 400px;
-        height: 400px;
-        border-radius: 40px;
-        overflow: hidden;
-        background: #0f0f0f;
-        box-shadow: 0 0 40px rgba(16, 185, 129, 0.2);
-        border: 1px solid rgba(16, 185, 129, 0.3);
+    /* Canvas fixed as background */
+    #three-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      display: block;
     }
-
-    .loc-grid {
-        position: absolute;
-        width: 200%;
-        height: 200%;
-        background-image:
-            linear-gradient(rgba(16, 185, 129, 0.1) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(16, 185, 129, 0.1) 1px, transparent 1px);
-        background-size: 50px 50px;
-        transform: rotate(45deg);
-        animation: moveGrid 8s linear infinite;
+    /* Content layer - everything sits above canvas */
+    .content-wrapper {
+      position: relative;
+      z-index: 10;
+      pointer-events: none; /* allow clicking through to canvas? we want UI clickable */
     }
-
-    @keyframes moveGrid {
-        from { transform: rotate(45deg) translateY(0); }
-        to { transform: rotate(45deg) translateY(-50px); }
+    .content-wrapper * {
+      pointer-events: auto; /* make all UI elements clickable */
     }
-
-    .loc-cross {
-        position: absolute;
-        top: 50%; left: 50%;
-        width: 150px; height: 150px;
-        transform: translate(-50%, -50%);
+    /* Glassmorphism for cards */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.3);
     }
-
-    .loc-cross::before, .loc-cross::after {
-        content: "";
-        position: absolute;
-        background: #10B981; /* BNL Emerald */
-        box-shadow: 0 0 15px #10B981;
+    .glass-card-solid {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
     }
-
-    .loc-cross::before { width: 1px; height: 100%; left: 50%; transform: translateX(-50%); }
-    .loc-cross::after { height: 1px; width: 100%; top: 50%; transform: translateY(-50%); }
-
-    .loc-dot {
-        position: absolute;
-        top: 50%; left: 50%;
-        width: 14px; height: 14px;
-        background: #10B981;
-        border-radius: 50%;
-        transform: translate(-50%, -50%);
-        box-shadow: 0 0 20px #10B981;
-        animation: pulse 1.5s infinite;
+    .hero-gradient-3d {
+      background: rgba(10, 20, 40, 0.6);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid rgba(255,255,255,0.2);
     }
-
-    @keyframes pulse {
-        0% { box-shadow: 0 0 10px #10B981; transform: translate(-50%, -50%) scale(1); }
-        50% { box-shadow: 0 0 30px #10B981; transform: translate(-50%, -50%) scale(1.2); }
-        100% { box-shadow: 0 0 10px #10B981; transform: translate(-50%, -50%) scale(1); }
+    /* text shadow for readability */
+    h1, p, span {
+      text-shadow: 0 2px 10px rgba(0,0,0,0.3);
     }
-
-    .loc-text {
-        position: absolute;
-        bottom: 30px;
-        left: 30px;
-        color: white;
+    /* floating animation for some elements */
+    @keyframes float {
+      0% { transform: translateY(0px) translateX(0px); }
+      50% { transform: translateY(-8px) translateX(4px); }
+      100% { transform: translateY(0px) translateX(0px); }
+    }
+    .float-3d {
+      animation: float 5s ease-in-out infinite;
+    }
+    /* spinning dashed border */
+    .spin-slow {
+      animation: spin 16s linear infinite;
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
     }
   </style>
 </head>
-<body class="bg-[#f9fafb] text-[#0A192F]">
+<body>
 
-  <nav class="fixed top-0 w-full z-50 bg-[#0A192F]/80 backdrop-blur-md border-b border-white/10 py-4">
-    <div class="max-w-[1400px] mx-auto px-6 flex justify-between items-center">
-      <a href="/" class="flex items-center gap-2">
-        <div class="w-8 h-8 bg-[#10B981] rounded flex items-center justify-center font-bold text-white">B</div>
-        <span class="text-white font-bold text-xl">BNL-APP</span>
-      </a>
-      <div class="hidden md:flex gap-8 text-white/80 font-medium">
-        <a href="/" class="hover:text-[#10B981] transition">Home</a>
-        <a href="about.html" class="text-[#10B981]">About</a>
-        <a href="blog.html" class="hover:text-[#10B981] transition">Blogs</a>
-        <a href="service.html" class="hover:text-[#10B981] transition">Services</a>
-        <a href="/contact" class="hover:text-[#10B981] transition">Contact</a>
-      </div>
-      <a href="/get-started" class="bg-[#10B981] text-white px-5 py-2 rounded-full text-sm font-bold shadow-lg">Join Our Team</a>
-    </div>
-  </nav>
+  <!-- 3D Canvas injected here -->
+  <div id="three-canvas"></div>
 
-  <section class="hero-gradient pt-40 pb-24 text-white px-6">
-    <div class="max-w-[900px] mx-auto text-center">
-      <h1 class="text-5xl md:text-6xl font-extrabold mb-6 font-poppins">Our Mission is to <span class="text-[#10B981]">Connect</span> the World.</h1>
-      <p class="text-xl text-gray-300 leading-relaxed">
-        BNL-APP was established to seamlessly connect digital marketing, web development, and innovative business services under one platform.
-    </div>
-  </section>
+  <!-- Main content (everything visible) -->
+  <div class="content-wrapper relative">
 
-  <section class="py-24 px-6 max-w-[1400px] mx-auto">
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-      
-      <div class="flex justify-center lg:justify-start">
-        <div class="loc-card">
-            <div class="loc-grid"></div>
-            <div class="loc-cross"></div>
-            <div class="loc-dot"></div>
-            <div class="loc-text">
-                <h3 class="text-lg font-bold tracking-widest uppercase">Easy Navigation</h3>
-                <p class="text-xs opacity-60 mt-1">LAT: 40.7128° N | LONG: 74.0060° W</p>
-            </div>
-        </div>
-      </div>
-
-      <div class="space-y-6">
-        <h2 class="text-4xl font-bold">Real-Time Precision for <br>Global.</h2>
-        <p class="text-gray-600 text-lg leading-relaxed">
-            At BNL-APP, we don't just provide a platform; we provide a pulse. Our technology allows businesses to track partnerships and physical assets with the same level of granular detail seen in our network hub.
-        </p>
-        <ul class="space-y-4">
-            <li class="flex items-center gap-3">
-                <span class="w-6 h-6 rounded-full bg-emerald-100 flex items-center justify-center text-[#10B981] font-bold">✓</span>
-                <span class="font-semibold">Geospatial Tracking</span>
-            </li>
-            <li class="flex items-center gap-3">
-                <span class="w-6 h-6 rounded-full bg-emerald-100 flex items-center justify-center text-[#10B981] font-bold">✓</span>
-                <span class="font-semibold">Encrypted Corporate Networking</span>
-            </li>
+    <!-- NAVBAR (glass, fixed) - now with extra transparency to show 3D -->
+        <nav class="fixed top-6 left-1/2 -translate-x-1/2 z-[100] w-[92%] max-w-[1200px]">
+      <div class="flex justify-between items-center px-8 py-4 rounded-full bg-white/20 backdrop-blur-xl border border-white/30 text-white shadow-lg">
+        <a href="index.html"><img src="https://i.pinimg.com/1200x/06/58/7c/06587c5d74e009fd6388254d321e0ccf.jpg" class="h-10" alt="BNL Logo" /></a>
+        <ul class="hidden md:flex gap-8 font-medium">
+          <li><a href="index.html" class="hover:text-blue-300 transition">Home</a></li>
+          <li><a href="about.html" class="text-blue-300 font-bold">About</a></li>
+          <li><a href="blog.html" class="hover:text-blue-300 transition">Blogs</a></li>
+          <li><a href="service.html" class="hover:text-blue-300 transition">Services</a></li>
+          <li><a href="contact.html" class="hover:text-blue-300 transition">Contact</a></li>
         </ul>
+        <button id="menu-btn" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false" class="md:hidden w-12 h-12 rounded-xl bg-[#3C49FF] flex flex-col items-center justify-center">
+          <span class="w-6 h-0.5 bg-white mb-1.5"></span>
+          <span class="w-6 h-0.5 bg-white mb-1.5"></span>
+          <span class="w-6 h-0.5 bg-white"></span>
+        </button>
       </div>
-    </div>
-  </section>
+      <div id="mobile-menu" class="hidden md:hidden mt-4 rounded-2xl bg-white/95 text-slate-900 backdrop-blur-xl border border-white/40 shadow-xl p-5 space-y-3">
+        <a href="index.html" class="block hover:text-blue-600">Home</a>
+        <a href="about.html" class="block text-blue-600 font-bold">About</a>
+        <a href="blog.html" class="block hover:text-blue-600">Blogs</a>
+        <a href="service.html" class="block hover:text-blue-600">Services</a>
+        <a href="contact.html" class="block hover:text-blue-600">Contact</a>
+      </div>
+    </nav>
 
-  <section class="bg-white py-20 border-y border-gray-100">
-    <div class="max-w-[1400px] mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-        <div>
-            <p class="text-4xl md:text-5xl font-bold text-[#10B981]">12M+</p>
-            <p class="text-gray-500 font-medium mt-2">Active Users</p>
-        </div>
-        <div>
-            <p class="text-4xl md:text-5xl font-bold text-[#10B981]">85+</p>
-            <p class="text-gray-500 font-medium mt-2">Countries</p>
-        </div>
-        <div>
-            <p class="text-4xl md:text-5xl font-bold text-[#10B981]">24/7</p>
-            <p class="text-gray-500 font-medium mt-2">Expert Support</p>
-        </div>
-        <div>
-            <p class="text-4xl md:text-5xl font-bold text-[#10B981]">99.9%</p>
-            <p class="text-gray-500 font-medium mt-2">Uptime Rate</p>
-        </div>
-    </div>
-  </section>
-
-  <section class="py-24 px-6 bg-[#0A192F] text-white">
-    <div class="max-w-[1400px] mx-auto flex flex-col items-center text-center">
-        <div class="w-24 h-24 rounded-full border-2 border-[#10B981] p-1 mb-6">
-            <img src="https://i.pinimg.com/1200x/ad/31/70/ad3170bb8cff418c4d2d871948526556.jpg" class="w-full h-full rounded-full object-cover" alt="join us">
-        </div>
-        <h3 class="text-2xl font-bold"></h3>
-        <p class="text-[#10B981] font-medium mb-6"></p>
-        <p class="max-w-2xl text-gray-400 italic text-lg leading-relaxed">
-           Join Our Newsletter
-           Subscribe to our team so we can update you with services and offers.
+    <!-- Hero Section with glass effect -->
+    <section class="hero-gradient-3d pt-40 pb-20 px-6 text-white relative">
+      <div class="max-w-[1200px] mx-auto flex flex-col items-center text-center">
+        <span class="bg-blue-500/30 backdrop-blur-md text-white px-4 py-1 rounded-full text-sm font-bold mb-6 border border-white/30 float-3d">OUR STORY</span>
+        <h1 class="text-4xl md:text-7xl font-extrabold tracking-tight leading-tight">
+          Connecting the world,<br>
+          <span id="typing-text" class="text-blue-300">one click at a time.</span>
+        </h1>
+        <p class="mt-8 text-lg text-white/90 max-w-2xl leading-relaxed backdrop-blur-sm p-4 rounded-3xl">
+          BNL - APP is more than an app. It's a bridge between your needs and the businesses that serve them, built with speed and security at its core.
         </p>
-    </div>
-  </section>
+        <!-- subtle indicator -->
+        <div class="mt-10 flex gap-2">
+          <div class="w-2 h-2 bg-blue-300 rounded-full animate-bounce"></div>
+          <div class="w-2 h-2 bg-blue-400 rounded-full animate-bounce" style="animation-delay:0.2s"></div>
+          <div class="w-2 h-2 bg-blue-500 rounded-full animate-bounce" style="animation-delay:0.4s"></div>
+        </div>
+      </div>
+    </section>
 
-  <footer class="bg-[#0A192F] border-t border-white/10 py-12 text-center">
-    <p class="text-gray-500 text-sm">© 2026 BNL-APP Technologies. All rights reserved.</p>
-  </footer>
+    <!-- Vision image with glass border -->
+    <section class="py-20 px-6">
+      <div class="max-w-[1200px] mx-auto">
+        <div class="relative rounded-[40px] overflow-hidden shadow-2xl h-[400px] md:h-[600px] group border-4 border-white/20">
+          <img src="https://i.pinimg.com/1200x/1e/ac/4e/1eac4ebc0ff99953c70015399e26922e.jpg" 
+               class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" alt="Our Vision" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex items-end p-10">
+            <p class="text-white text-2xl md:text-4xl font-bold max-w-2xl transform transition duration-500 group-hover:translate-x-3">Making discovery effortless for everyone, everywhere.</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-  <script>
-    gsap.from(".hero-gradient h1", { y: 30, opacity: 0, duration: 1 });
-    gsap.from(".loc-card", { 
-        x: -50, 
-        opacity: 0, 
-        duration: 1.2, 
-        ease: "power2.out",
-        scrollTrigger: {
-            trigger: ".loc-card",
-            start: "top 80%"
-        }
+    <!-- Founder section with glass card -->
+    <section class="py-20 px-6">
+      <div class="max-w-[1000px] mx-auto flex flex-col md:flex-row items-center gap-16">
+        <!-- image with spinning border and 3d float -->
+        <div class="w-64 h-64 md:w-[400px] md:h-[400px] flex-shrink-0">
+          <div class="relative w-full h-full float-3d">
+            <div class="absolute inset-0 rounded-full border-4 border-dashed border-white/40 spin-slow"></div>
+            <img src="https://i.pinimg.com/736x/7b/43/5a/7b435a4187798f5dd347c1adb2b311f6.jpg" 
+                 class="w-full h-full object-cover rounded-full p-4 ring-4 ring-white/30" alt="Founder" />
+          </div>
+        </div>
+        
+        <div class="flex-1 glass-card-solid rounded-[40px] p-10 text-slate-900">
+          <h2 class="text-4xl font-bold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">Meet Our Founder</h2>
+          <h3 class="text-xl text-blue-600 font-semibold mb-2">Alex Rivera <span class="text-sm bg-blue-100 px-3 py-1 rounded-full">CEO</span></h3>
+          <p class="text-gray-700 text-lg leading-relaxed mb-8">
+            Alex started BNL with a simple idea: make local discovery instant and trustworthy. 
+            With 15 years in tech and a passion for community, he built a platform that 
+            <strong class="text-blue-600">connects millions</strong> to nearby businesses every day.
+          </p>
+          <div class="flex gap-4">
+            <a href="#" class="flex items-center gap-2 bg-slate-200/80 px-5 py-3 rounded-2xl hover:bg-blue-100 transition group backdrop-blur-sm">
+              <span class="text-blue-600 font-bold text-lg">in</span>
+              <span class="font-bold group-hover:text-blue-600">LinkedIn</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats counters with glass effect -->
+    <section class="py-24 px-6">
+      <div class="max-w-[1200px] mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+        <div class="glass-card rounded-[40px] p-10 shadow-2xl hover:scale-105 transition-transform duration-300">
+          <div class="text-5xl font-black text-blue-600 mb-2" id="stat1">0</div>
+          <p class="text-slate-700 font-bold uppercase tracking-widest text-sm">Active Users</p>
+        </div>
+        <div class="glass-card rounded-[40px] p-10 shadow-2xl hover:scale-105 transition-transform duration-300">
+          <div class="text-5xl font-black text-blue-600 mb-2" id="stat2">0</div>
+          <p class="text-slate-700 font-bold uppercase tracking-widest text-sm">Verified Shops</p>
+        </div>
+        <div class="glass-card rounded-[40px] p-10 shadow-2xl hover:scale-105 transition-transform duration-300">
+          <div class="text-5xl font-black text-blue-600 mb-2" id="stat3">0</div>
+          <p class="text-slate-700 font-bold uppercase tracking-widest text-sm">Cities Covered</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section with glass -->
+    <section class="py-20 px-6">
+      <div class="max-w-[1200px] mx-auto">
+        <div class="bg-blue-600/70 backdrop-blur-lg rounded-[50px] p-12 text-center text-white relative overflow-hidden border border-white/30">
+          <div class="absolute -right-20 -bottom-20 w-80 h-80 bg-blue-500 rounded-full opacity-50 blur-3xl"></div>
+          <div class="absolute -left-20 -top-20 w-80 h-80 bg-indigo-500 rounded-full opacity-40 blur-3xl"></div>
+          <div class="relative z-10">
+            <h2 class="text-3xl md:text-5xl font-bold mb-6">Ready to discover what's near you?</h2>
+            <p class="mb-10 text-blue-100 text-lg">Join thousands of users simplifying their daily search.</p>
+            <button class="bg-white text-blue-600 px-10 py-4 rounded-full font-bold hover:bg-blue-50 transition shadow-lg hover:scale-105">Get Started Now</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Three.js Script (3D background) -->
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    // --- setup scene ---
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0a0c1a); // deep navy
+
+    const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
+    camera.position.set(0, 2, 12);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    document.getElementById('three-canvas').appendChild(renderer.domElement);
+
+    // subtle auto-rotate controls (no user interaction)
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableZoom = false;
+    controls.enablePan = false;
+    controls.enableDamping = true;
+    controls.autoRotate = true;
+    controls.autoRotateSpeed = 0.5;
+    controls.enableRotate = false;
+    controls.maxPolarAngle = Math.PI / 2.3;
+
+    // --- lights ---
+    const ambientLight = new THREE.AmbientLight(0x404080);
+    scene.add(ambientLight);
+
+    const dirLight = new THREE.DirectionalLight(0xffffff, 1.2);
+    dirLight.position.set(3, 5, 5);
+    dirLight.castShadow = true;
+    scene.add(dirLight);
+
+    const pointLight1 = new THREE.PointLight(0x3C5FFF, 1.5, 20);
+    pointLight1.position.set(-2, 3, 3);
+    scene.add(pointLight1);
+
+    const pointLight2 = new THREE.PointLight(0xff9933, 0.8, 20);
+    pointLight2.position.set(3, 1, -4);
+    scene.add(pointLight2);
+
+    // --- particles (stars) ---
+    const particleGeo = new THREE.BufferGeometry();
+    const particleCount = 2000;
+    const posArray = new Float32Array(particleCount * 3);
+    for (let i = 0; i < particleCount * 3; i += 3) {
+      posArray[i] = (Math.random() - 0.5) * 50;
+      posArray[i+1] = (Math.random() - 0.5) * 30;
+      posArray[i+2] = (Math.random() - 0.5) * 50 - 20;
+    }
+    particleGeo.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+    const particleMat = new THREE.PointsMaterial({ color: 0x88aaff, size: 0.08, transparent: true, opacity: 0.6 });
+    const particles = new THREE.Points(particleGeo, particleMat);
+    scene.add(particles);
+
+    // --- central floating shapes ---
+    const group = new THREE.Group();
+
+    // main glass sphere
+    const sphereGeo = new THREE.SphereGeometry(1.6, 64, 64);
+    const sphereMat = new THREE.MeshStandardMaterial({ 
+      color: 0x3C5FFF, 
+      emissive: 0x112244,
+      roughness: 0.2, 
+      metalness: 0.3,
+      transparent: true,
+      opacity: 0.9
+    });
+    const sphere = new THREE.Mesh(sphereGeo, sphereMat);
+    sphere.castShadow = true;
+    sphere.receiveShadow = true;
+    sphere.position.set(0, 1.2, 0);
+    group.add(sphere);
+
+    // outer wireframe sphere
+    const wireframeGeo = new THREE.SphereGeometry(1.9, 24, 24);
+    const wireframeMat = new THREE.MeshStandardMaterial({ color: 0x6d8cff, emissive: 0x112244, wireframe: true, transparent: true, opacity: 0.25 });
+    const wireframeSphere = new THREE.Mesh(wireframeGeo, wireframeMat);
+    wireframeSphere.position.set(0, 1.2, 0);
+    group.add(wireframeSphere);
+
+    // orbiting rings
+    const ringGeo = new THREE.TorusGeometry(2.3, 0.04, 32, 200);
+    const ringMat = new THREE.MeshStandardMaterial({ color: 0x5f7fff, emissive: 0x112a55 });
+    const ring = new THREE.Mesh(ringGeo, ringMat);
+    ring.rotation.x = Math.PI / 2;
+    ring.rotation.z = 0.7;
+    ring.position.set(0, 1.2, 0);
+    group.add(ring);
+
+    const ring2 = new THREE.TorusGeometry(2.7, 0.03, 32, 200);
+    const ring2Mat = new THREE.MeshStandardMaterial({ color: 0x8aa5ff, emissive: 0x112244 });
+    const ring2Mesh = new THREE.Mesh(ring2, ring2Mat);
+    ring2Mesh.rotation.x = 1.2;
+    ring2Mesh.rotation.y = 0.8;
+    ring2Mesh.position.set(0, 1.2, 0);
+    group.add(ring2Mesh);
+
+    // floating cubes around
+    for (let i = 0; i < 12; i++) {
+      const size = 0.2 + Math.random()*0.15;
+      const cubeGeo = new THREE.BoxGeometry(size, size, size);
+      const cubeMat = new THREE.MeshStandardMaterial({ color: new THREE.Color().setHSL(0.6 + Math.random()*0.2, 0.8, 0.6), emissive: 0x112244 });
+      const cube = new THREE.Mesh(cubeGeo, cubeMat);
+      const angle = (i / 12) * Math.PI * 2;
+      const radius = 3.5 + Math.sin(i)*0.2;
+      cube.position.set(
+        Math.cos(angle)*radius,
+        1.5 + Math.sin(angle*3)*0.6,
+        Math.sin(angle)*radius
+      );
+      cube.castShadow = true;
+      group.add(cube);
+    }
+
+    scene.add(group);
+
+    // ground grid (faint)
+    const gridHelper = new THREE.GridHelper(25, 30, 0x3C5FFF, 0x2a3a70);
+    gridHelper.position.y = -0.2;
+    scene.add(gridHelper);
+
+    // faint fog
+    scene.fog = new THREE.FogExp2(0x0a0c1a, 0.025);
+
+    // --- animation loop ---
+    let clock = new THREE.Clock();
+
+    function animate() {
+      const delta = clock.getDelta();
+      const elapsed = performance.now() * 0.001;
+
+      // gentle group movement
+      group.rotation.y = Math.sin(elapsed * 0.1) * 0.3;
+      group.position.y = Math.sin(elapsed * 0.5) * 0.1;
+
+      // rotate rings
+      ring.rotation.z += 0.002;
+      ring2Mesh.rotation.x += 0.001;
+      ring2Mesh.rotation.y += 0.001;
+
+      // rotate particles
+      particles.rotation.y += 0.0001;
+
+      controls.update();
+      renderer.render(scene, camera);
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+
+    // resize handler
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    // slight camera shift on scroll
+    window.addEventListener('scroll', () => {
+      const scrollY = window.scrollY;
+      const maxScroll = document.body.scrollHeight - window.innerHeight;
+      const progress = Math.min(scrollY / maxScroll, 1);
+      
+      camera.position.z = 12 + progress * 2.5;
+      camera.position.y = 2 + progress * 1.5;
     });
   </script>
 
+  <!-- GSAP animations for UI (typing, counters, reveals) -->
+  <script>
+    (function() {
+      gsap.registerPlugin(ScrollTrigger, TextPlugin);
+
+      // Typing animation
+      gsap.to("#typing-text", {
+        duration: 2.5,
+        text: "just for you.",
+        delay: 1,
+        ease: "none",
+      });
+
+      // Counters
+      function animateCounter(id, target) {
+        let obj = { val: 0 };
+        gsap.to(obj, {
+          val: target,
+          duration: 2.2,
+          scrollTrigger: { trigger: "#stat1", start: "top 80%" },
+          onUpdate: () => {
+            const el = document.getElementById(id);
+            if (el) el.innerText = Math.floor(obj.val).toLocaleString();
+          }
+        });
+      }
+      animateCounter("stat1", 20500);
+      animateCounter("stat2", 1890);
+      animateCounter("stat3", 104);
+
+      // Reveal sections
+      gsap.from("section", {
+        y: 60,
+        opacity: 0,
+        duration: 1.2,
+        stagger: 0.2,
+        ease: "power3.out",
+        scrollTrigger: { trigger: "section", start: "top 90%" }
+      });
+
+      // Mobile menu
+      const menuBtn = document.getElementById("menu-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener("click", () => {
+          mobileMenu.classList.toggle("hidden");
+        });
+      }
+    })();
+  </script>
 </body>
 </html>

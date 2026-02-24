@@ -1,228 +1,645 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Home | BNL - App</title>
+  <meta name="description" content="Nme (Near Me) is a digital business and service listing platform that helps users easily discover nearby businesses.">
+  <meta name="keywords" content="shopping centre near me, closest mall near me, best shopping mall near me, clothes shopping mall near me, best shopping centres near me">
+  <meta name="author" content="Giving customers quick access to businesses.">
+  <meta name="google-site-verification" content="FEci3zbweUPJYtA9SPb_GBwMF2PgzRURKa9arhL5ROE"/>
+
+  <link rel="icon" type="image/png" href="/static/images/nmeappwhite.png" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="stylesheet" href="/static/css/style.css">
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://unpkg.com/gsap@3/dist/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/gsap@3/dist/ScrollToPlugin.min.js"></script>
+
+ 
+
+  <style>
+    .pill-neu {
+      @apply bg-white/80 backdrop-blur-md px-6 py-3 rounded-full shadow-sm border border-white/50 whitespace-nowrap;
+    }
+    .marquee-track {
+      display: flex;
+      gap: 2rem;
+      animation: scroll 20s linear infinite;
+    }
+    @keyframes scroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    .ring-glow {
+      position: absolute;
+      inset: -2px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, transparent, #3C5FFF, transparent);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask-composite: exclude;
+      padding: 2px;
+    }
+  </style>
+</head>
+
+<body class="bg-[#f3f4f6] font-manrope">
+
+  <div id="sharedCircleWrapper" class="relative w-full overflow-hidden">
+    
+    <div id="sharedCircle" class="absolute left-1/2 top-[75vh] -translate-x-1/2 w-[282px] h-[282px] md:w-[460px] md:h-[460px] rounded-full z-20 bg-gradient-to-br from-[#3C5FFF] to-[#C4CFFF] shadow-lg"></div>
+
+    <div id="heroSection" class="relative w-[92%] max-w-[380px] md:w-[1400px] md:max-w-none mx-auto mt-6 rounded-[40px] h-[52rem] md:h-[48rem] border-[4px] border-white overflow-hidden bg-slate-900">
+      <video autoplay muted loop playsinline class="absolute inset-0 w-full h-full object-cover z-0 opacity-60">
+        <source src="/static/video/bg-video.mp4" type="video/mp4" />
+      </video>
+
+      <div class="relative z-10 p-6 md:p-10">
+        <nav class="relative z-30 w-full">
+          <div class="flex justify-between items-center">
+            <a href="/"><img src="https://i.pinimg.com/1200x/06/58/7c/06587c5d74e009fd6388254d321e0ccf.jpg" class="h-12" alt="BNL  Logo" /></a>
+            <div class="flex items-center gap-3">
+              <ul class="hidden md:flex gap-10 px-10 py-5 rounded-full bg-white/20 backdrop-blur-xl border border-white/30 text-white">
+                <li><a href="/" class="font-semibold text-blue-400">Home</a></li>
+                <li><a href="about.html" class="hover:text-blue-400">About</a></li>
+                <li><a href="blog.html" class="hover:text-blue-400">Blogs</a></li>
+                <li><a href="service.html" class="hover:text-blue-400">Services</a></li>
+                <li><a href="contact.html" class="hover:text-blue-400">Contact</a></li>
+              </ul>
+              <button id="menuBtn" aria-label="Open menu" aria-controls="mobileMenu" aria-expanded="false" class="md:hidden w-12 h-12 rounded-xl bg-[#3C49FF] flex flex-col items-center justify-center">
+                <span class="w-6 h-0.5 bg-white mb-1.5"></span>
+                <span class="w-6 h-0.5 bg-white mb-1.5"></span>
+                <span class="w-6 h-0.5 bg-white"></span>
+              </button>
+            </div>
+          </div>
+          <div id="mobileMenu" class="hidden md:hidden mt-4 rounded-2xl bg-white/95 text-slate-900 backdrop-blur-xl border border-white/40 shadow-xl p-5 space-y-3">
+            <a href="/" class="block font-semibold text-blue-600">Home</a>
+            <a href="about.html" class="block hover:text-blue-600">About</a>
+            <a href="blog.html" class="block hover:text-blue-600">Blogs</a>
+            <a href="service.html" class="block hover:text-blue-600">Services</a>
+            <a href="contact.html" class="block hover:text-blue-600">Contact</a>
+          </div>
+        </nav>
+
+        <div class="flex flex-col lg:flex-row justify-between items-center mt-10 md:mt-16">
+          <div class="w-full lg:w-[40%] text-center lg:text-left text-white">
+            <div class="flex items-center justify-center lg:justify-start gap-2 mb-4">
+              <img src="https://i.pinimg.com/736x/9b/ba/a4/9bbaa4511e2c4b0bc14d2a58b6f58a5d.jpg" class="h-6" alt="Users">
+              <p class="text-sm font-medium"><span id="userCount">0</span>+ Trusted Users</p>
+            </div>
+            <h1 class="text-[32px] md:text-[56px] font-bold leading-tight">Everything You Need</h1>
+            <div class="h-[60px] overflow-hidden text-[#3C79FF] text-[32px] md:text-[46px] font-bold" id="textSwitcher">
+              <div id="scrollContent">
+                <div>One Solution</div>
+                <div>Near You</div>
+                <div>Fast Access</div>
+              </div>
+            </div>
+            <p class="mt-4 text-lg opacity-90">Simplified, secure, and just a tap away.</p>
+            <div class="mt-8 flex justify-center lg:justify-start">
+              <a href="#" class="bg-white text-black px-8 py-3 rounded-full font-bold flex items-center gap-4 hover:scale-105 transition">
+                Download <span class="bg-black text-white rounded-full w-8 h-8 flex items-center justify-center">→</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="hidden lg:flex flex-col items-center bg-white/10 p-8 rounded-[40px] border border-white/20 backdrop-blur-md">
+            <p class="text-white mb-4 font-medium">Scan to Download</p>
+            <div class="bg-white p-4 rounded-3xl">
+              <img src="https://i.pinimg.com/1200x/75/d7/06/75d706845313003903984e0a6c0aa7b2.jpg" class="w-40 h-40" alt="QR Code">
+            </div>
+            <div class="flex gap-4 mt-6">
+              <button class="p-3 bg-white rounded-full shadow-lg"><img src="https://i.pinimg.com/736x/60/6b/c0/606bc0717982547e555a514b479365a0.jpg" class="w-6" alt="Apple"></button>
+              <button class="p-3 bg-white rounded-full shadow-lg"><img src="https://i.pinimg.com/736x/3c/db/12/3cdb12749b44ac7ca912d8cf03aad1c1.jpg" class="w-6" alt="PlayStore"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="absolute left-1/2 top-[500px] md:top-[250px] -translate-x-1/2 z-40 w-[220px] md:w-[320px]">
+      <img src="https://i.pinimg.com/1200x/85/6b/91/856b9162d7110ff7ee47b40e71875d92.jpg" class="w-full h-auto drop-shadow-2xl" alt="App Preview">
+    </div>
+
+    <section class="mt-40 py-10 overflow-hidden bg-white">
+      <div class="marquee-track">
+        <div class="pill-neu"> Fast </div>
+        <div class="pill-neu">Secure </div>
+        <div class="pill-neu">User-Friendly</div>
+        <div class="pill-neu">Real-Time</div>
+        <div class="pill-neu">Verified</div>
+        <div class="pill-neu">Fast Access</div>
+        <div class="pill-neu">Easy Navigation </div>
+        <div class="pill-neu">User-Friendly</div>
+        <div class="pill-neu">Real-Time</div>
+        <div class="pill-neu">Verified</div>
+      </div>
+    </section>
+
+    <section id="circleSection" class="py-20 relative h-[800px] flex items-center justify-center">
+      <div class="relative w-[350px] h-[350px] md:w-[600px] md:h-[600px] border border-blue-200 rounded-full flex items-center justify-center">
+        <div class="absolute -top-10 bg-white p-4 rounded-2xl shadow-xl border border-blue-100 w-48 text-center">
+          <h3 class="text-blue-600 font-bold">Business Owners</h3>
+          <p class="text-xs">Grow your reach</p>
+        </div>
+        <div class="absolute -left-20 top-1/2 bg-white p-4 rounded-2xl shadow-xl border border-blue-100 w-48 text-center">
+          <h3 class="text-blue-600 font-bold">Users</h3>
+          <p class="text-xs">Find services near you</p>
+        </div>
+        <div class="absolute -right-20 top-1/2 bg-white p-4 rounded-2xl shadow-xl border border-blue-100 w-48 text-center">
+          <h3 class="text-blue-600 font-bold">Job Recruiters</h3>
+          <p class="text-xs">Hire talent faster</p>
+        </div>
+        <div class="absolute -bottom-10 bg-white p-4 rounded-2xl shadow-xl border border-blue-100 w-48 text-center">
+          <h3 class="text-blue-600 font-bold">Service Providers</h3>
+          <p class="text-xs">Get bookings easily</p>
+        </div>
+        <div class="w-32 h-32 md:w-40 md:h-40 bg-gradient-to-br from-blue-500 to-blue-700 rounded-full flex items-center justify-center text-white text-center font-bold shadow-2xl border-4 border-white">
+          BNL AI<br>Assistant
+        </div>
+      </div>
+    </section>
+
+    <section class="max-w-[1200px] mx-auto py-20 px-6">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-bold">Smart Features</h2>
+        <p class="text-gray-600 mt-4">Everything designed for a smooth experience.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="bg-white p-8 rounded-[40px] shadow-sm border hover:shadow-xl transition group">
+          <div class="w-16 h-16 bg-blue-100 rounded-2xl mb-6 flex items-center justify-center group-hover:bg-blue-600 transition">
+            <span class="text-2xl">⚡</span>
+          </div>
+          <h3 class="text-2xl font-bold">High Speed Access</h3>
+          <p class="text-gray-500 mt-4">Our dedicated servers ensure lightning-fast performance for every search.</p>
+        </div>
+        <div class="bg-white p-8 rounded-[40px] shadow-sm border hover:shadow-xl transition group">
+          <div class="w-16 h-16 bg-blue-100 rounded-2xl mb-6 flex items-center justify-center group-hover:bg-blue-600 transition">
+            <span class="text-2xl">🛡️</span>
+          </div>
+          <h3 class="text-2xl font-bold">Verified Data</h3>
+          <p class="text-gray-500 mt-4">Every business is vetted to ensure user safety and high service standards.</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // Register Plugins
+    gsap.registerPlugin(ScrollTrigger);
+
+    // 1. Text Switcher Animation
+    const content = document.querySelector("#scrollContent");
+    gsap.to(content, {
+      y: "-66.6%",
+      duration: 6,
+      repeat: -1,
+      ease: "power2.inOut",
+      yoyo: true
+    });
+
+    // 2. User Count Animation
+    const userCount = { val: 0 };
+    gsap.to(userCount, {
+      val: 7200,
+      duration: 3,
+      scrollTrigger: "#heroSection",
+      onUpdate: () => {
+        document.getElementById("userCount").innerText = Math.floor(userCount.val).toLocaleString();
+      }
+    });
+
+    // 3. Floating Phone Movement
+    gsap.to(".absolute img[alt='App Preview']", {
+      y: -20,
+      duration: 2,
+      repeat: -1,
+      yoyo: true,
+      ease: "sine.inOut"
+    });
+
+    // 4. Mobile Menu Toggle
+    const menuBtn = document.getElementById("menuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+    if (menuBtn && mobileMenu) {
+      menuBtn.addEventListener("click", () => {
+        const isOpen = !mobileMenu.classList.contains("hidden");
+        mobileMenu.classList.toggle("hidden");
+        menuBtn.setAttribute("aria-expanded", String(!isOpen));
+      });
+    }
+  </script>
+
+</body>
+</html> -->
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Home | Brandlift Hyperlocal Shoranur</title>
-
-  <meta name="description" content="Empowering local experts and simplifying lives in Shoranur. Book verified electricians, plumbers, and more with pre-fixed pricing.">
-  <meta name="keywords" content="Shoranur home services, verified experts Shoranur, local plumbers, railway town services">
-  <meta name="author" content="Brandlift Hyperlocal">
-
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <title>BNL • 3D interactive</title>
+  <meta name="description" content="3D animated version – everything you need, near you.">
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Tailwind (light usage) -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://code.iconify.design/3/3.1.1/iconify.min.js"></script>
-
+  <!-- GSAP & ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://unpkg.com/gsap@3/dist/ScrollTrigger.min.js"></script>
+  <!-- Three.js core + addons -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.128.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.128.0/examples/jsm/"
+      }
+    }
+  </script>
   <style>
-    body { font-family: 'Manrope', sans-serif; }
-    .font-poppins { font-family: 'Poppins', sans-serif; }
-    
-    .brand-gradient { background: linear-gradient(135deg, #0A192F, #112240); }
-    .accent-emerald { color: #10B981; }
-    .bg-emerald { background-color: #10B981; }
-
-    /* Hero Glow */
-    .hero-glow::before {
-      content: ""; position: absolute; inset: -50%;
-      background: radial-gradient(circle at center, rgba(16, 185, 129, 0.12), transparent 70%);
-      animation: moveGlow 10s ease-in-out infinite alternate;
-    }
-    @keyframes moveGlow {
-      0% { transform: translate(-5%, -5%); }
-      100% { transform: translate(5%, 5%); }
-    }
-
-    /* --- CHIP TRACE ANIMATION (Inside Card) --- */
-    .trace-bg { stroke: rgba(255,255,255,0.1); stroke-width: 2; fill: none; }
-    .trace-flow {
-      stroke-width: 2; fill: none; stroke-dasharray: 40 200; stroke-dashoffset: 240;
-      filter: drop-shadow(0 0 4px currentColor);
-      animation: flow 4s linear infinite;
-    }
-    @keyframes flow { to { stroke-dashoffset: 0; } }
-
-    /* --- MONSTER MASCOT ANIMATION --- */
-    .monster-mini {
-      position: relative; width: 50px; height: 50px;
-      display: flex; justify-content: center; align-items: center;
-    }
-    .m-head {
-      width: 100%; height: 100%; background-color: #FA95FB; border-radius: 50%;
-      animation: m-move 3s linear infinite; box-shadow: 0 0.5rem 0.5rem #E220B8;
-      filter: blur(1px); z-index: 1;
-    }
-    .m-eye {
-      position: absolute; width: 22px; height: 22px; background-color: #EFFFC8;
-      border-radius: 50%; z-index: 2; box-shadow: 0 0 5px #F752F7;
-      display: flex; align-items: center; justify-content: center;
-      animation: m-move 5s alternate infinite;
-    }
-    .m-eye::before {
-      content: ""; width: 5px; height: 10px; background: #000; border-radius: 50%;
-      animation: m-blink 4s infinite;
-    }
-    .m-particle {
-      position: absolute; background-color: #FA95FB; border-radius: 50%;
-      filter: blur(2px); opacity: 0.6; animation: m-move 4s infinite;
-    }
-    @keyframes m-move { 0%, 100% { transform: translate(0,0); } 50% { transform: translate(3px, 4px); } }
-    @keyframes m-blink { 0%, 20%, 50%, 100% { height: 10px; } 30%, 40% { height: 0; } }
+    body { margin: 0; overflow-x: hidden; font-family: 'Manrope', sans-serif; background: #f3f4f6; }
+    canvas { display: block; position: fixed; top: 0; left: 0; z-index: 0; pointer-events: none; } /* 3D bg canvas */
+    #sharedCircleWrapper { position: relative; z-index: 5; pointer-events: none; }
+    #sharedCircleWrapper *:not(canvas) { pointer-events: auto; } /* allow UI interaction */
+    /* keep original UI styles, ensure text is readable over canvas */
+    .pill-neu { @apply bg-white/80 backdrop-blur-md px-6 py-3 rounded-full shadow-sm border border-white/50 whitespace-nowrap; }
+    .marquee-track { display: flex; gap: 2rem; animation: scroll 20s linear infinite; }
+    @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .bg-glass { backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+    /* soft shadow for text */
+    h1, .text-white { text-shadow: 0 4px 20px rgba(0,0,0,0.3); }
+    /* make sure circles etc are above canvas */
+    #heroSection, section, nav, footer, #sharedCircle { position: relative; z-index: 10; }
+    /* adjust canvas layer */
+    #three-canvas { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 1; }
+    /* fix circle wrapper background to transparent so canvas shows */
+    #sharedCircleWrapper { background: transparent; }
+    body { background: #0b0e1a; } /* deeper behind canvas */
+    #heroSection video { opacity: 0.25; object-fit: cover; } /* reduce video opacity to let 3D shine */
   </style>
 </head>
+<body class="font-manrope antialiased">
 
-<body class="bg-[#F8FAFC]">
+  <!-- fixed three.js canvas injected via js -->
+  <div id="three-canvas"></div>
 
-  <div class="relative w-full">
+  <div id="sharedCircleWrapper" class="relative w-full overflow-hidden">
     
-    <div id="heroSection" class="relative w-[95%] md:w-[1400px] mx-auto mt-6 rounded-[40px] min-h-[50rem] border-[4px] border-white overflow-hidden brand-gradient hero-glow">
-      
+    <!-- original floating circle (we keep for depth but reduce opacity) -->
+    <div id="sharedCircle" class="absolute left-1/2 top-[75vh] -translate-x-1/2 w-[282px] h-[282px] md:w-[460px] md:h-[460px] rounded-full z-20 bg-gradient-to-br from-[#3C5FFF] to-[#C4CFFF] shadow-lg opacity-40 blur-xl"></div>
+
+    <!-- HERO SECTION (white box AND phone picture removed) -->
+    <div id="heroSection" class="relative w-[92%] max-w-[380px] md:w-[1400px] md:max-w-none mx-auto mt-6 rounded-[40px] h-[52rem] md:h-[48rem] border-[4px] border-white overflow-hidden bg-slate-900/50 backdrop-blur-sm">
+      <video autoplay muted loop playsinline class="absolute inset-0 w-full h-full object-cover z-0 opacity-20">
+        <source src="/static/video/bg-video.mp4" type="video/mp4" />
+        <!-- fallback: if video missing, just color -->
+      </video>
+
       <div class="relative z-10 p-6 md:p-10">
-        <nav class="flex justify-between items-center w-full">
-          <a href="/" class="flex items-center gap-2">
-            <div class="w-10 h-10 bg-emerald rounded-xl flex items-center justify-center font-bold text-white">B</div>
-            <span class="text-white font-bold text-xl tracking-tight">BRANDLIFT</span>
-          </a>
-
-          <ul class="hidden md:flex gap-10 px-10 py-5 rounded-full bg-white/5 backdrop-blur-xl border border-white/10 text-white/80">
-            <li><a href="index.html" class="text-emerald font-semibold">Home</a></li>
-            <li><a href="about.html" class="hover:text-emerald transition">About</a></li>
-            <li><a href="blog.html" class="hover:text-emerald transition">Blog</a></li>
-            <li><a href="service.html" class="hover:text-emerald transition">Services</a></li>
-            <li><a href="/contact" class="hover:text-emerald transition">Contact</a></li>
-          </ul>
-
-          <button class="bg-emerald text-white px-8 py-3 rounded-full font-bold hover:bg-[#059669] transition shadow-lg shadow-emerald-500/20">
-            Get App
-          </button>
+        <!-- nav same as before -->
+        <nav class="fixed top-6 left-1/2 -translate-x-1/2 z-[100] w-[92%] max-w-[1200px]">
+          <div class="flex justify-between items-center px-8 py-4 rounded-full bg-white/20 backdrop-blur-xl border border-white/30 text-white shadow-lg">
+            <a href="index.html"><img src="https://i.pinimg.com/1200x/06/58/7c/06587c5d74e009fd6388254d321e0ccf.jpg" class="h-10" alt="BNL Logo" /></a>
+            <ul class="hidden md:flex gap-8 font-medium">
+              <li><a href="index.html" class="text-blue-300 font-bold">Home</a></li>
+              <li><a href="about.html" class="hover:text-blue-300 transition">About</a></li>
+              <li><a href="blog.html" class="hover:text-blue-300 transition">Blogs</a></li>
+              <li><a href="service.html" class="hover:text-blue-300 transition">Services</a></li>
+              <li><a href="contact.html" class="hover:text-blue-300 transition">Contact</a></li>
+            </ul>
+            <button id="menuBtn" aria-label="Open menu" aria-controls="mobileMenu" aria-expanded="false" class="md:hidden w-12 h-12 rounded-xl bg-[#3C49FF] flex flex-col items-center justify-center">
+              <span class="w-6 h-0.5 bg-white mb-1.5"></span>
+              <span class="w-6 h-0.5 bg-white mb-1.5"></span>
+              <span class="w-6 h-0.5 bg-white"></span>
+            </button>
+          </div>
+          <div id="mobileMenu" class="hidden md:hidden mt-4 rounded-2xl bg-white/95 text-slate-900 backdrop-blur-xl border border-white/40 shadow-xl p-5 space-y-3">
+            <a href="index.html" class="block text-blue-600 font-bold">Home</a>
+            <a href="about.html" class="block hover:text-blue-600">About</a>
+            <a href="blog.html" class="block hover:text-blue-600">Blogs</a>
+            <a href="service.html" class="block hover:text-blue-600">Services</a>
+            <a href="contact.html" class="block hover:text-blue-600">Contact</a>
+          </div>
         </nav>
 
-        <div class="flex flex-col lg:flex-row justify-between items-center mt-16 md:mt-24">
+        <div class="flex flex-col lg:flex-row justify-between items-center mt-10 md:mt-16">
+          <div class="w-full lg:w-[40%] text-center lg:text-left text-white">
+            <div class="flex items-center justify-center lg:justify-start gap-2 mb-4">
+              <img src="https://i.pinimg.com/736x/9b/ba/a4/9bbaa4511e2c4b0bc14d2a58b6f58a5d.jpg" class="h-6" alt="Users">
+              <p class="text-sm font-medium"><span id="userCount">0</span>+ Trusted Users</p>
+            </div>
+            <h1 class="text-[32px] md:text-[56px] font-bold leading-tight">Everything You Need</h1>
+            <div class="h-[60px] overflow-hidden text-[#3C79FF] text-[32px] md:text-[46px] font-bold" id="textSwitcher">
+              <div id="scrollContent">
+                <div>One Solution</div>
+                <div>Near You</div>
+                <div>Fast Access</div>
+              </div>
+            </div>
+            <p class="mt-4 text-lg opacity-90">Simplified, secure, and just a tap away.</p>
+            <div class="mt-8 flex justify-center lg:justify-start">
+              <a href="#" class="bg-white text-black px-8 py-3 rounded-full font-bold flex items-center gap-4 hover:scale-105 transition">
+                Download <span class="bg-black text-white rounded-full w-8 h-8 flex items-center justify-center">→</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- WHITE BOX (QR and buttons) REMOVED -->
+          <!-- PHONE MOCKUP IMAGE REMOVED -->
           
-          <div class="w-full lg:w-[45%] space-y-6 text-center lg:text-left">
-            <div class="inline-flex items-center gap-2 bg-white/5 px-4 py-2 rounded-full border border-white/10">
-              <span class="text-gray-300 text-sm font-medium">Trusted by Shoranur Residents</span>
-            </div>
-
-            <h1 class="text-white text-[42px] md:text-[64px] font-extrabold leading-tight font-poppins">
-              Empowering Local Experts, <span class="accent-emerald">Simplifying Lives.</span>
-            </h1>
-
-            <p class="text-gray-400 text-lg md:text-xl max-w-lg leading-relaxed">
-              The Hyperlocal Service Platform for Shoranur. Book verified experts for home maintenance, electronics, and lifestyle needs.
-            </p>
-
-            <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-4">
-              <button class="bg-emerald text-white px-10 py-4 rounded-2xl font-bold flex items-center justify-center gap-3">
-                Download App
-              </button>
-            </div>
-          </div>
-
-          <div class="w-full lg:w-[45%] relative">
-            <div class="bg-white/5 p-10 rounded-[40px] border border-white/10 backdrop-blur-md overflow-hidden relative group">
-              
-              <div class="absolute inset-0 opacity-30">
-                <svg viewBox="0 0 400 300" class="w-full h-full">
-                  <path d="M0 50 H100 V150 H180" class="trace-bg"></path>
-                  <path d="M0 50 H100 V150 H180" class="trace-flow" style="stroke: #10B981; color: #10B981;"></path>
-                  <path d="M400 250 H300 V150 H220" class="trace-bg"></path>
-                  <path d="M400 250 H300 V150 H220" class="trace-flow" style="stroke: #00ccff; color: #00ccff;"></path>
-                </svg>
-              </div>
-
-              <div class="relative z-10">
-                <div class="flex justify-between items-start mb-6">
-                  <div class="w-16 h-16 bg-emerald/20 rounded-2xl flex items-center justify-center">
-                    <span class="iconify text-emerald w-10 h-10" data-icon="lucide:shield-check"></span>
-                  </div>
-
-                  <div class="monster-mini">
-                    <div class="m-head"></div>
-                    <div class="m-eye"></div>
-                    <div class="m-particle" style="width:12px; height:12px; top:-10px; left:-5px;"></div>
-                    <div class="m-particle" style="width:10px; height:10px; bottom:-5px; right:5px;"></div>
-                  </div>
-                </div>
-
-                <h3 class="text-white font-bold text-3xl mb-4">Verified Experts</h3>
-                <p class="text-gray-400 text-lg leading-relaxed mb-8"></p>
-
-                <div class="flex gap-4">
-                  <div class="bg-emerald/10 border border-emerald/20 px-4 py-2 rounded-xl text-emerald font-bold text-sm">
-                    Fixed Pricing
-                  </div>
-                  <div class="bg-blue-500/10 border border-blue-500/20 px-4 py-2 rounded-xl text-blue-400 font-bold text-sm">
-                    7-Day Guarantee
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
         </div>
       </div>
     </div>
 
-    <section class="max-w-[1400px] mx-auto py-24 px-6">
-      <div class="text-center mb-16">
-        <h2 class="text-3xl md:text-5xl font-extrabold text-[#0A192F] mb-4">Comprehensive Solutions</h2>
-        <p class="text-gray-500 text-lg">Organizing the unorganized sector with technology.</p>
+    <!-- marquee section (original) -->
+    <section class="mt-40 py-10 overflow-hidden bg-white/70 backdrop-blur-sm relative z-30">
+      <div class="marquee-track">
+        <div class="pill-neu">Fast</div>
+        <div class="pill-neu">Secure</div>
+        <div class="pill-neu">User-Friendly</div>
+        <div class="pill-neu">Real-Time</div>
+        <div class="pill-neu">Verified</div>
+        <div class="pill-neu">Fast Access</div>
+        <div class="pill-neu">Easy Navigation</div>
+        <div class="pill-neu">User-Friendly</div>
+        <div class="pill-neu">Real-Time</div>
+        <div class="pill-neu">Verified</div>
       </div>
+    </section>
 
-      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
-        <div class="bg-white p-8 rounded-[32px] shadow-xl shadow-gray-200/50 border border-gray-100 hover:-translate-y-2 transition duration-300">
-          <span class="iconify text-emerald w-12 h-12 mb-6" data-icon="lucide:wrench"></span>
-          <h4 class="font-bold text-[#0A192F] text-lg mb-2">Home Maintenance</h4>
-          <p class="text-gray-400 text-xs">Electrician, Plumber, Painter.</p>
+    <!-- circle section with 4 cards, but we keep original markup, will be enhanced by 3D floating objects anyway -->
+    <section id="circleSection" class="py-20 relative h-[800px] flex items-center justify-center z-30">
+      <div class="relative w-[350px] h-[350px] md:w-[600px] md:h-[600px] border border-blue-200/30 rounded-full flex items-center justify-center bg-white/5 backdrop-blur-sm">
+        <div class="absolute -top-10 bg-white p-4 rounded-2xl shadow-xl border border-blue-100 w-48 text-center">
+          <h3 class="text-blue-600 font-bold">Business Owners</h3>
+          <p class="text-xs">Grow your reach</p>
         </div>
-        <div class="bg-white p-8 rounded-[32px] shadow-xl shadow-gray-200/50 border border-gray-100 hover:-translate-y-2 transition duration-300">
-          <span class="iconify text-blue-500 w-12 h-12 mb-6" data-icon="lucide:cpu"></span>
-          <h4 class="font-bold text-[#0A192F] text-lg mb-2">Electronics Repair</h4>
-          <p class="text-gray-400 text-xs">AC, Fridge, Washing Machine.</p>
+        <div class="absolute -left-20 top-1/2 bg-white p-4 rounded-2xl shadow-xl border border-blue-100 w-48 text-center">
+          <h3 class="text-blue-600 font-bold">Users</h3>
+          <p class="text-xs">Find services near you</p>
         </div>
-        <div class="bg-white p-8 rounded-[32px] shadow-xl shadow-gray-200/50 border border-gray-100 hover:-translate-y-2 transition duration-300">
-          <span class="iconify text-purple-500 w-12 h-12 mb-6" data-icon="lucide:sparkles"></span>
-          <h4 class="font-bold text-[#0A192F] text-lg mb-2">Specialized Cleaning</h4>
-          <p class="text-gray-400 text-xs">Home, Office & Septic Tanks.</p>
+        <div class="absolute -right-20 top-1/2 bg-white p-4 rounded-2xl shadow-xl border border-blue-100 w-48 text-center">
+          <h3 class="text-blue-600 font-bold">Job Recruiters</h3>
+          <p class="text-xs">Hire talent faster</p>
         </div>
-        <div class="bg-white p-8 rounded-[32px] shadow-xl shadow-gray-200/50 border border-gray-100 hover:-translate-y-2 transition duration-300">
-          <span class="iconify text-rose-500 w-12 h-12 mb-6" data-icon="lucide:heart"></span>
-          <h4 class="font-bold text-[#0A192F] text-lg mb-2">Personal Care</h4>
-          <p class="text-gray-400 text-xs">Salon, Physio & Nursing.</p>
+        <div class="absolute -bottom-10 bg-white p-4 rounded-2xl shadow-xl border border-blue-100 w-48 text-center">
+          <h3 class="text-blue-600 font-bold">Service Providers</h3>
+          <p class="text-xs">Get bookings easily</p>
         </div>
-        <div class="bg-white p-8 rounded-[32px] shadow-xl shadow-gray-200/50 border border-gray-100 hover:-translate-y-2 transition duration-300">
-          <span class="iconify text-amber-500 w-12 h-12 mb-6" data-icon="lucide:file-text"></span>
-          <h4 class="font-bold text-[#0A192F] text-lg mb-2">Local Assistance</h4>
-          <p class="text-gray-400 text-xs">Tax & Documentation.</p>
+        <div class="w-32 h-32 md:w-40 md:h-40 bg-gradient-to-br from-blue-500 to-blue-700 rounded-full flex items-center justify-center text-white text-center font-bold shadow-2xl border-4 border-white">
+          BNL AI<br>Assistant
         </div>
       </div>
     </section>
 
-    <footer class="bg-[#0A192F] text-white py-20 rounded-t-[60px]">
-      <div class="max-w-[1400px] mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-12">
-        <div>
-          <h3 class="text-2xl font-bold mb-6">BRANDLIFT</h3>
-          <p class="text-gray-400 leading-relaxed">
-            Bridging the gap with a trusted digital platform for semi-urban towns like Shoranur.
-          </p>
+    <!-- features grid -->
+    <section class="max-w-[1200px] mx-auto py-20 px-6 relative z-30">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-bold text-white drop-shadow-md">Smart Features</h2>
+        <p class="text-gray-300 mt-4">Everything designed for a smooth experience.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="bg-white/90 backdrop-blur p-8 rounded-[40px] shadow-sm border hover:shadow-xl transition group">
+          <div class="w-16 h-16 bg-blue-100 rounded-2xl mb-6 flex items-center justify-center group-hover:bg-blue-600 transition">
+            <span class="text-2xl">⚡</span>
+          </div>
+          <h3 class="text-2xl font-bold">High Speed Access</h3>
+          <p class="text-gray-500 mt-4">Our dedicated servers ensure lightning-fast performance.</p>
         </div>
-        <div>
-          <h4 class="font-bold mb-6">Demographics We Serve</h4>
-          <ul class="text-gray-400 space-y-3">
-            <li>• Busy Professionals </li>
-            <li>• Elderly-only Households</li>
-            <li>• Small Commercial Establishments</li>
-          </ul>
-        </div>
-        <div class="bg-white/5 p-8 rounded-3xl border border-white/10">
-          <h4 class="font-bold mb-4">Trust Guarantee</h4>
-          <p class="text-sm text-emerald mb-4">"Trust is our primary product".</p>
-          <p class="text-xs text-gray-400">7-15 day service guarantee ensures complete accountability.</p>
+        <div class="bg-white/90 backdrop-blur p-8 rounded-[40px] shadow-sm border hover:shadow-xl transition group">
+          <div class="w-16 h-16 bg-blue-100 rounded-2xl mb-6 flex items-center justify-center group-hover:bg-blue-600 transition">
+            <span class="text-2xl">🛡️</span>
+          </div>
+          <h3 class="text-2xl font-bold">Verified Data</h3>
+          <p class="text-gray-500 mt-4">Every business is vetted to ensure user safety.</p>
         </div>
       </div>
-    </footer>
-
+    </section>
   </div>
 
+  <!-- 3D Animation Script (Three.js) -->
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+
+    // Setup scene, camera, renderers
+    const container = document.getElementById('three-canvas');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0b0e1a); // dark blue-black
+
+    const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
+    camera.position.set(0, 2, 12);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    container.appendChild(renderer.domElement);
+
+    // Controls for subtle auto-rotation (disabled user interaction to keep UI usable)
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableZoom = false;
+    controls.enablePan = false;
+    controls.enableDamping = true;
+    controls.autoRotate = true;
+    controls.autoRotateSpeed = 0.8;
+    controls.enableRotate = false; // prevent user rotate, keep auto
+    controls.maxPolarAngle = Math.PI / 2.2;
+
+    // Lights
+    const ambientLight = new THREE.AmbientLight(0x404060);
+    scene.add(ambientLight);
+
+    const dirLight = new THREE.DirectionalLight(0xffffff, 1.2);
+    dirLight.position.set(2, 5, 5);
+    dirLight.castShadow = true;
+    dirLight.receiveShadow = true;
+    scene.add(dirLight);
+
+    const backLight = new THREE.PointLight(0x3C5FFF, 0.8);
+    backLight.position.set(-2, 1, -4);
+    scene.add(backLight);
+
+    // floating particles / stars
+    const particleGeo = new THREE.BufferGeometry();
+    const particleCount = 800;
+    const posArray = new Float32Array(particleCount * 3);
+    for (let i = 0; i < particleCount * 3; i += 3) {
+      posArray[i] = (Math.random() - 0.5) * 30;
+      posArray[i+1] = (Math.random() - 0.5) * 20;
+      posArray[i+2] = (Math.random() - 0.5) * 30 - 10; // spread behind
+    }
+    particleGeo.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+    const particleMat = new THREE.PointsMaterial({ color: 0xaaccff, size: 0.08, transparent: true, opacity: 0.5 });
+    const particles = new THREE.Points(particleGeo, particleMat);
+    scene.add(particles);
+
+    // main floating shapes: 3D cubes / spheres / rings that react to scroll
+    const group = new THREE.Group();
+
+    // centerpiece: glossy sphere with wireframe
+    const sphereGeo = new THREE.SphereGeometry(1.5, 32, 32);
+    const sphereMat = new THREE.MeshStandardMaterial({ color: 0x3C5FFF, emissive: 0x112244, roughness: 0.2, metalness: 0.8, wireframe: false });
+    const sphere = new THREE.Mesh(sphereGeo, sphereMat);
+    sphere.castShadow = true;
+    sphere.receiveShadow = true;
+    sphere.position.set(0, 1, 0);
+    group.add(sphere);
+
+    // orbiting rings
+    const ringGeo = new THREE.TorusGeometry(2.2, 0.06, 16, 100);
+    const ringMat = new THREE.MeshStandardMaterial({ color: 0x6d8cff, emissive: 0x111933 });
+    const ring = new THREE.Mesh(ringGeo, ringMat);
+    ring.rotation.x = Math.PI / 2;
+    ring.rotation.z = 0.3;
+    ring.position.set(0, 1.2, 0);
+    group.add(ring);
+
+    const ring2 = new THREE.Mesh(new THREE.TorusGeometry(2.6, 0.04, 16, 100), new THREE.MeshStandardMaterial({ color: 0x8aa5ff, emissive: 0x112244 }));
+    ring2.rotation.x = 1.2;
+    ring2.rotation.y = 0.5;
+    ring2.position.set(0, 1, 0);
+    group.add(ring2);
+
+    // small cubes floating around
+    for (let i = 0; i < 8; i++) {
+      const size = 0.15 + Math.random()*0.1;
+      const cubeGeo = new THREE.BoxGeometry(size, size, size);
+      const cubeMat = new THREE.MeshStandardMaterial({ color: Math.random() * 0xffffff, emissive: 0x222244 });
+      const cube = new THREE.Mesh(cubeGeo, cubeMat);
+      const angle = (i / 8) * Math.PI * 2;
+      const radius = 3.5;
+      cube.position.set(Math.cos(angle)*radius, 1.0 + Math.sin(angle*2)*0.5, Math.sin(angle)*radius);
+      cube.castShadow = true;
+      group.add(cube);
+    }
+
+    scene.add(group);
+
+    // floating icons representation (optional 3D text or planes) - skip to keep simple but add few small spheres
+    const smallSpheres = new THREE.Group();
+    for (let j = 0; j < 5; j++) {
+      const sGeo = new THREE.SphereGeometry(0.2, 8);
+      const sMat = new THREE.MeshStandardMaterial({ color: 0x5f7fff });
+      const s = new THREE.Mesh(sGeo, sMat);
+      s.position.set( (j-2)*2.5, 0.5 + Math.sin(j)*1.5, -2.5 );
+      smallSpheres.add(s);
+    }
+    scene.add(smallSpheres);
+
+    // ground grid
+    const gridHelper = new THREE.GridHelper(20, 20, 0x3C5FFF, 0x334488);
+    gridHelper.position.y = -0.5;
+    scene.add(gridHelper);
+
+    // soft fog
+    scene.fog = new THREE.FogExp2(0x0b0e1a, 0.04);
+
+    // animation loop
+    let clock = new THREE.Clock();
+
+    function animate() {
+      const delta = clock.getDelta();
+      const elapsedTime = performance.now() * 0.001; // seconds
+
+      // subtle movement for group
+      group.rotation.y = Math.sin(elapsedTime * 0.1) * 0.2;
+      group.position.y = Math.sin(elapsedTime * 0.5) * 0.1;
+
+      // rotate rings
+      ring.rotation.y += 0.002;
+      ring2.rotation.x += 0.001;
+      ring2.rotation.z += 0.001;
+
+      // move particles
+      particles.rotation.y += 0.0002;
+
+      // update controls for auto-rotate
+      controls.update();
+
+      renderer.render(scene, camera);
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+
+    // resize handler
+    window.addEventListener('resize', onWindowResize, false);
+    function onWindowResize() {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    }
+
+    // ---- scroll interaction: change camera FOV or light? subtle effect: move group based on scroll
+    window.addEventListener('scroll', () => {
+      const scrollY = window.scrollY;
+      const maxScroll = document.body.scrollHeight - window.innerHeight;
+      const progress = scrollY / maxScroll; // 0 to 1
+      
+      // move camera a bit
+      camera.position.z = 12 + progress * 2; // zoom out slightly
+      camera.position.y = 2 + progress * 1.5;
+      
+      // rotate group based on scroll
+      group.rotation.x = progress * 0.5;
+    });
+  </script>
+
+  <!-- original GSAP animations (keep them) -->
+  <script>
+    (function() {
+      gsap.registerPlugin(ScrollTrigger);
+      
+      // Text switcher
+      const content = document.querySelector("#scrollContent");
+      if(content) {
+        gsap.to(content, {
+          y: "-66.6%",
+          duration: 6,
+          repeat: -1,
+          ease: "power2.inOut",
+          yoyo: true
+        });
+      }
+
+      // User count animation
+      const userCount = { val: 0 };
+      gsap.to(userCount, {
+        val: 7200,
+        duration: 3,
+        scrollTrigger: { trigger: "#heroSection", start: "top 80%" },
+        onUpdate: () => {
+          const el = document.getElementById("userCount");
+          if(el) el.innerText = Math.floor(userCount.val).toLocaleString();
+        }
+      });
+
+      // NOTE: The floating phone animation target (img[alt='App Preview']) no longer exists, so we remove that animation to avoid errors.
+      // The selector is no longer present, so we skip it.
+      // Mobile menu
+      const menuBtn = document.getElementById("menuBtn");
+      const mobileMenu = document.getElementById("mobileMenu");
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener("click", () => {
+          const isOpen = !mobileMenu.classList.contains("hidden");
+          mobileMenu.classList.toggle("hidden");
+          menuBtn.setAttribute("aria-expanded", String(!isOpen));
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
